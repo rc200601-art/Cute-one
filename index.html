@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For The Cute One</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff5f8f, #ff2d55);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 90%;
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  margin: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.yes {
+  background: #fff;
+  color: #ff2d55;
+}
+
+.no {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  position: relative;
+}
+
+.rose {
+  width: 120px;
+  animation: float 2.5s ease-in-out infinite;
+  margin: 20px auto;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OLD SCHOOL LOVE MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5b1b7c3c98.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="app">
+  <h1>FOR THE CUTE ONE 💗</h1>
+  <p>Hey Srishti 👀</p>
+  <button class="yes" onclick="yesClicked()">Receive a rose 🌹</button>
+  <button class="no" id="noBtn" onmouseover="runAway()">No 😤</button>
+</div>
+
+<script>
+let noLines = [
+  "Srishti, gym jaati ho isliye hi itni strong ho… warna itna cute hona allowed nahi hota 😌🌹",
+  "Rose Day hai aur tum fitness ke saath meri heart rate bhi high kar rahi ho 💪🌹",
+  "Workout tum body ke liye karti ho, par smile seedha dil pe hit karti hai 🌹",
+  "Itni fit ho ki rose bhi tumhe dekh ke fresh lagne lage 🌸"
+];
+
+let roseImages = [
+  "https://media.giphy.com/media/xT9IgIc0lryrxvqVGM/giphy.gif",
+  "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif",
+  "https://media.giphy.com/media/l0MYEqEzwMWFCg8rm/giphy.gif",
+  "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif"
+];
+
+let roseIndex = 0;
+let noIndex = 0;
+
+function runAway() {
+  let btn = document.getElementById("noBtn");
+  let x = Math.random() * 60 - 30;
+  let y = Math.random() * 40 - 20;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function noClicked() {
+  document.getElementById("app").innerHTML = `
+    <h1>${noLines[noIndex % noLines.length]}</h1>
+    <button class="no" onclick="noClicked()">Click again 😌</button>
+  `;
+  noIndex++;
+}
+
+function yesClicked() {
+  document.getElementById("app").innerHTML = `
+    <h1>From a curly-hair guy 👦🏻… just for you, Srishti 😌</h1>
+    <img class="rose" src="${roseImages[roseIndex]}">
+    <button class="yes" onclick="nextRose()">Press again 🌹</button>
+  `;
+}
+
+function nextRose() {
+  roseIndex++;
+  if (roseIndex < roseImages.length) {
+    document.getElementById("app").innerHTML = `
+      <h1>Another one… because you deserve it 💖</h1>
+      <img class="rose" src="${roseImages[roseIndex]}">
+      <button class="yes" onclick="nextRose()">Press again 🌹</button>
+    `;
+  } else {
+    finalMsg();
+  }
+}
+
+function finalMsg() {
+  document.body.style.background = "#ff9ad5";
+  document.getElementById("app").innerHTML = `
+    <h1>Happy Rose Day Srishti 🥰</h1>
+    <p>
+      It’s me, core… don’t judge 🥺<br>
+      I just can’t help doing these little things for you 💖
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
