@@ -2,152 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For The Cute One</title>
+<title>For the Cute One</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   height: 100vh;
   font-family: 'Poppins', sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #ff5f8f, #ff2d55);
-  color: white;
-  text-align: center;
   overflow: hidden;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #ff4f81, #ff8fab, #ffc2d1, #ff4f81);
+  background-size: 400% 400%;
+  animation: bg 10s ease infinite;
+}
+
+@keyframes bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .container {
+  text-align: center;
   max-width: 90%;
 }
 
 h1 {
-  font-size: 2.3rem;
-  margin-bottom: 15px;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
 }
 
 p {
   font-size: 1.1rem;
+  opacity: 0.9;
 }
 
 button {
-  padding: 12px 24px;
-  font-size: 1rem;
-  border: none;
+  padding: 12px 26px;
   border-radius: 30px;
-  margin: 10px;
+  border: none;
+  font-size: 1rem;
   cursor: pointer;
-  transition: 0.3s ease;
+  margin: 10px;
 }
 
-.yes {
-  background: #fff;
-  color: #ff2d55;
+#yes {
+  background: white;
+  color: #ff4f81;
 }
 
-.no {
+#no {
   background: transparent;
   color: white;
   border: 2px solid white;
-  position: relative;
+  position: absolute;
 }
 
 .rose {
-  width: 120px;
-  animation: float 2.5s ease-in-out infinite;
+  width: 140px;
   margin: 20px auto;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.me {
+  width: 140px;
+  border-radius: 50%;
+  margin-top: 15px;
+  animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
   0% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  50% { transform: translateY(-12px); }
   100% { transform: translateY(0); }
 }
 
-.hidden {
-  display: none;
+.fall {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
 }
 </style>
 </head>
 
 <body>
 
-<!-- OLD SCHOOL LOVE MUSIC -->
-<audio autoplay loop>
-  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5b1b7c3c98.mp3" type="audio/mpeg">
-</audio>
-
 <div class="container" id="app">
   <h1>FOR THE CUTE ONE 💗</h1>
-  <p>Hey Srishti 👀</p>
-  <button class="yes" onclick="yesClicked()">Receive a rose 🌹</button>
-  <button class="no" id="noBtn" onmouseover="runAway()">No 😤</button>
+  <p>Choose wisely.</p>
+  <button id="yes" onclick="start()">Receive a rose 🌹</button>
+  <button id="no">No 🙅‍♀️</button>
 </div>
 
 <script>
-let noLines = [
-  "Srishti, gym jaati ho isliye hi itni strong ho… warna itna cute hona allowed nahi hota 😌🌹",
-  "Rose Day hai aur tum fitness ke saath meri heart rate bhi high kar rahi ho 💪🌹",
-  "Workout tum body ke liye karti ho, par smile seedha dil pe hit karti hai 🌹",
-  "Itni fit ho ki rose bhi tumhe dekh ke fresh lagne lage 🌸"
+// ===== NO BUTTON (IMPOSSIBLE MODE) =====
+const noBtn = document.getElementById("no");
+
+document.addEventListener("mousemove", (e) => {
+  const r = noBtn.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2);
+  const dy = e.clientY - (r.top + r.height / 2);
+  const dist = Math.sqrt(dx*dx + dy*dy);
+
+  if (dist < 120) {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+  }
+});
+
+// ===== ROSE SEQUENCE =====
+const roses = [
+  { img: "red.png", text: "Classic. Some things don’t need improvement." },
+  { img: "pink.png", text: "Soft… and impossible to ignore." },
+  { img: "lightpink.png", text: "Doesn’t try hard. Still wins." },
+  { img: "white.png", text: "Calm on the outside. Dangerous inside." },
+  { img: "blue.png", text: "Rare. Not everyone gets this." },
+  { img: "bouquet.png", text: "Okay fine. I lost control here." }
 ];
 
-let roseImages = [
-  "https://media.giphy.com/media/xT9IgIc0lryrxvqVGM/giphy.gif",
-  "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif",
-  "https://media.giphy.com/media/l0MYEqEzwMWFCg8rm/giphy.gif",
-  "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif"
-];
+let index = 0;
 
-let roseIndex = 0;
-let noIndex = 0;
-
-function runAway() {
-  let btn = document.getElementById("noBtn");
-  let x = Math.random() * 60 - 30;
-  let y = Math.random() * 40 - 20;
-  btn.style.transform = `translate(${x}px, ${y}px)`;
+function start() {
+  showRose();
 }
 
-function noClicked() {
-  document.getElementById("app").innerHTML = `
-    <h1>${noLines[noIndex % noLines.length]}</h1>
-    <button class="no" onclick="noClicked()">Click again 😌</button>
-  `;
-  noIndex++;
-}
+function showRose() {
+  const r = roses[index];
 
-function yesClicked() {
   document.getElementById("app").innerHTML = `
-    <h1>From a curly-hair guy 👦🏻… just for you, Srishti 😌</h1>
-    <img class="rose" src="${roseImages[roseIndex]}">
-    <button class="yes" onclick="nextRose()">Press again 🌹</button>
+    <h1>${r.text}</h1>
+    <img src="${r.img}" class="rose">
+    <img src="me.png" class="me">
+    <br>
+    <button id="yes" onclick="next()">Click again 🌹</button>
   `;
 }
 
-function nextRose() {
-  roseIndex++;
-  if (roseIndex < roseImages.length) {
-    document.getElementById("app").innerHTML = `
-      <h1>Another one… because you deserve it 💖</h1>
-      <img class="rose" src="${roseImages[roseIndex]}">
-      <button class="yes" onclick="nextRose()">Press again 🌹</button>
-    `;
+function next() {
+  index++;
+  if (index < roses.length) {
+    showRose();
   } else {
-    finalMsg();
+    finale();
   }
 }
 
-function finalMsg() {
-  document.body.style.background = "#ff9ad5";
+// ===== FLOWER SHOWER =====
+function finale() {
   document.getElementById("app").innerHTML = `
     <h1>Happy Rose Day Srishti 🥰</h1>
-    <p>
-      It’s me, core… don’t judge 🥺<br>
-      I just can’t help doing these little things for you 💖
-    </p>
+    <p>It’s me… don’t judge.<br>I just can’t help doing these little things for you 💗</p>
   `;
+
+  for (let i = 0; i < 35; i++) {
+    const f = document.createElement("div");
+    f.className = "fall";
+    f.innerText = "🌸";
+    f.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(f);
+  }
 }
 </script>
 
